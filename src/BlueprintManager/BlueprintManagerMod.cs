@@ -35,6 +35,7 @@ namespace BlueprintManager
                 _hooks.AddRange(new IconConfiguratorButtons(clipboard, history, logger).InstallHooks());
                 _hooks.AddRange(new RecentIconsSection(history, logger).InstallHooks());
                 _hooks.AddRange(new IconCategoryTabs(logger).InstallHooks());
+                _hooks.AddRange(new Library.LibraryMultiSelect(logger).InstallHooks());
             }
             catch
             {
@@ -42,7 +43,7 @@ namespace BlueprintManager
                 throw;
             }
 
-            _logger.Info?.Log($"Blueprint Icons Manager initialized ({_hooks.Count} hooks).");
+            _logger.Info?.Log($"Blueprint Manager initialized ({_hooks.Count} hooks).");
         }
 
         public void Dispose()

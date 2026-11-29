@@ -1,7 +1,7 @@
 {
-  "Version": "1.1.0",
-  "Title": "Blueprint Icons Manager",
-  "Description": "Copy and paste icon sets between blueprints and folders, a Recently used row and category tabs in the icon chooser.",
+  "Version": "1.2.0",
+  "Title": "Blueprint Manager",
+  "Description": "Copy and paste icon sets, a Recently used row and category tabs in the icon chooser, and multi-select to move several blueprints at once in the library.",
   "Author": "Fantin",
   "SavedModVersionCompabilityRangeWithSelf": "*",
   "GameVersionSupportRange": ">=1.2.0",

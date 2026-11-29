@@ -9,5 +9,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\BlueprintManager\History\RecentIconHistory.cs" Link="RecentIconHistory.cs" />
     <Compile Include="..\..\src\BlueprintManager\Icons\IconCategories.cs" Link="IconCategories.cs" />
+    <Compile Include="..\..\src\BlueprintManager\Library\LibrarySelection.cs" Link="LibrarySelection.cs" />
+    <None Include="..\..\src\BlueprintManager\translations.json" Link="translations.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

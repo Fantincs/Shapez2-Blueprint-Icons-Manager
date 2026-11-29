@@ -90,6 +90,29 @@ Dialogue « Modifier le blueprint / dossier ».
 - `BlueprintLibraryFolder`, `IBlueprintLibraryEntry`, `BlueprintLibraryEntryBase._MetadataChanged` (utilisé par Folder Icons pour rafraîchir).
 - `BlueprintLibrary.RefreshToolbarIfEntryIsContained(IBlueprintLibraryEntry[])`.
 
+### Bibliothèque : interaction (1.2.0-rc3, lu dans le code, 2026-11-29) ✅
+- `HUDBlueprintLibrary` (Game.Hud, `HUDPart`) : `public void Run()` appelé au démarrage (rafraîchit la bibliothèque) ;
+  champs privés `UIButtonRefresh`, `UIButtonOpenLibraryFolder` (barre d'outils), `UIFolderNavigators` (colonnes).
+  `Show()`/`Hide()` privés ; `Hide` désactive l'objet après l'animation. Échap (`global.cancel`) ferme la bibliothèque.
+- Clic gauche sur une ligne : `HUDBlueprintLibraryNavEntry.OnButtonClicked` (privé) → `OnClicked` → navigateur
+  `SelectEntry` → `OnEntrySelected` → plan : `BlueprintStarter.StartBlueprintPlacement` ; dossier : ouvre la colonne suivante.
+  Clic droit : `OnEditRequested` (fenêtre Éditer). Pas de sélection multiple native.
+- Glisser-déposer : `HUDDragHandler` lit `HUDDragSource` sur l'élément **survolé lui-même** (pas de recherche dans les
+  parents) ; dépôt sur ligne dossier (`IHUDDragTarget` de la ligne) ou colonne → `OnMoveRequested(entry, dossier)` public
+  sur chaque `HUDBlueprintLibraryFolderNavigator` → `HUDBlueprintLibrary.RequestMove` → `IBlueprintLibrary.TryMoveEntry`.
+- `IBlueprintLibrary.TryMoveEntry(entry, dossier)` : plan = `TrySaveEntry` au nouvel endroit (sans écraser) puis
+  `TryRemoveEntry` de l'ancien (le plan devient une **nouvelle** entrée) ; dossier = `Directory.Move` (échoue si le nom
+  existe). `OnFullyRefreshed` : toutes les entrées sont reconstruites.
+  Coût d'un déplacement de plan : `BlueprintExporter.Export` (sérialisation complète) + écriture + `File.Delete` +
+  tri et rafraîchissement des colonnes — plusieurs plans dans la même image figent l'écran (constaté en jeu).
+- Texte d'une ligne : champ privé `HUDBlueprintLibraryNavEntry.UIText` (`HUDLocalizedText`, TMP sur le même objet) ;
+  il occupe toute la largeur de la ligne (un ajout à droite le chevauche sur les noms longs).
+- Tri d'un dossier : `BlueprintLibraryFolder` trie `_Children` (`Sort`) avec `CompareTo` des entrées : dossiers avant
+  plans, puis `string.Compare(Title, …, InvariantCultureIgnoreCase)` (alphabétique sans casse). Lignes affichées dans cet ordre.
+- Folder Icons ajoute un bouton dans la barre d'outils de la bibliothèque (vu en jeu : un bouton ajouté en dernier la chevauche).
+- `HUDBlueprintLibraryFolderNavigator.RefreshChildList` (privé) crée/réordonne les lignes ; lignes réutilisées par le jeu.
+- Texte localisé avec variable : `"<count/> …"` dans la traduction (balise **auto-fermante** : `<count>` seul fait planter le jeu au chargement des mods, « unclosed xml tags ») + `"clé".T().Bind("count", new RawText("3"))`.
+
 ## 6. Modding ✅
 - `IMod : IDisposable` (Game.Core.Modding), constructeur `(Core.Logging.ILogger logger)`.
 - Mods locaux : `GameEnvironmentManager.ModsPath` = `<persistent>/mods`. 🧪 Un mod local est chargé après les mods Workshop ;

@@ -111,7 +111,7 @@ namespace BlueprintManager.UI
             {
                 HUDIconButton copy = NativeIconButton.Clone(template, rect, "CopyIconsButton", ButtonSize, resolver);
                 HUDIconButton paste = NativeIconButton.Clone(template, rect, "PasteIconsButton", ButtonSize, resolver);
-                Sprite copySprite = ResolveGameResources(resolver).Icons.CopyToClipboard;
+                Sprite copySprite = NativeIconButton.GameIcons(resolver).CopyToClipboard;
                 Configure(copy, copySprite, "blueprint-manager.copy-icons");
                 Configure(paste, LoadPasteSprite() ?? copySprite, "blueprint-manager.paste-icons");
 
@@ -129,13 +129,6 @@ namespace BlueprintManager.UI
             }
         }
 
-#pragma warning disable CS0618 // GameResources / Globals.Resources are marked obsolete by the game, but are the only source of its icons.
-        /// <summary>Prefers the injected resources; <c>Globals.Resources</c> only as a fallback.</summary>
-        private static GameResources ResolveGameResources(IDependencyResolver resolver)
-        {
-            return resolver.TryResolve(out GameResources resources) ? resources : Globals.Resources;
-        }
-#pragma warning restore CS0618
 
         private static void Configure(HUDIconButton button, Sprite icon, string translationPrefix)
         {

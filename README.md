@@ -1,6 +1,6 @@
-# Blueprint Icons Manager — a shapez 2 mod
+# Blueprint Manager — a shapez 2 mod
 
-Quality-of-life tools for blueprint icons, right inside the game's own blueprint editor. No new menus, no new windows.
+Quality-of-life tools for blueprints, right inside the game's own blueprint editor and library. No new menus, no new windows.
 
 ![Category tabs in the icon chooser](assets/category-tabs.gif)
 
@@ -12,6 +12,8 @@ Quality-of-life tools for blueprint icons, right inside the game's own blueprint
 - **Recently used** — a row in the icon chooser with your last 19 icons and shapes, newest first, no duplicates.
 - **Category tabs** — the icon chooser gets tabs: All, Symbols, Buildings, Transport, Signals, Platforms, Trains,
   Rockets, Exotic, Misc. Unknown icons (game updates, other mods) land in *Misc*, never hidden.
+- **Library multi-select** — every blueprint and folder gets a checkbox (or Ctrl+click the row); drag one ticked item
+  onto a folder to move everything you ticked. A plain click keeps the game's behaviour.
 - Translated into the 13 languages of the game. Works with [Folder Icons](https://steamcommunity.com/sharedfiles/filedetails/?id=3757148462) (optional).
 - Doesn't touch save games: blueprint icons are saved by the game in its usual format.
 
@@ -38,8 +40,8 @@ The game's assemblies are **not** included: you need your own copy of shapez 2.
 | Path | Content |
 |---|---|
 | `src/BlueprintManager/` | the mod (netstandard2.1): hooks via Shapez Shifter, UI built from clones of native game widgets |
-| `tests/BlueprintManager.Tests/` | dependency-free console checks of the pure logic (history, icon categories) |
-| `tools/` | the paste icon generator (`make_paste_icon.py`) |
+| `tests/BlueprintManager.Tests/` | dependency-free console checks of the pure logic (history, icon categories, library selection, translations) |
+| `tools/` | icon generators (`make_paste_icon.py`, `make_checkbox_icons.py`) |
 | `assets/` | README images |
 | `docs/` | technical notes, in French: verified game API, architecture |
 

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text.Json;
 using BlueprintManager.History;
 using BlueprintManager.Icons;
+using BlueprintManager.Library;
 
 internal static class Program
 {
@@ -82,6 +83,33 @@ internal static class Program
         Check("categories: every tab except 'all' has a tab icon and a matching rule key", () =>
             IconCategories.Tabs.Where(c => !c.IsAll).All(c => IconCategories.Classify(c.TabIconId) == c.Key));
 
+        Check("library selection: ticking is ignored outside the mode, leaving the mode forgets ticks", () =>
+        {
+            var s = new LibrarySelection<string>();
+            s.Toggle("a");
+            bool ignored = s.Count == 0;
+            s.SetActive(true); s.Toggle("a"); s.Toggle("b");
+            bool ticked = s.Count == 2 && s.Contains("a");
+            s.SetActive(false);
+            return ignored && ticked && s.Count == 0 && !s.Contains("a");
+        });
+        Check("library selection: toggling twice unticks; Changed fires once per real change", () =>
+        {
+            var s = new LibrarySelection<string>();
+            int changes = 0;
+            s.Changed += () => changes++;
+            s.SetActive(true); s.SetActive(true); s.Toggle("a"); s.Toggle("a"); s.Clear();
+            return s.Count == 0 && changes == 3;
+        });
+        Check("library selection: companions follow ticking order, skip dragged and target", () =>
+        {
+            var s = new LibrarySelection<string>();
+            s.SetActive(true);
+            s.Toggle("c"); s.Toggle("a"); s.Toggle("folder"); s.Toggle("b");
+            return string.Join(",", s.CompanionsOf("a", "folder")) == "c,b"
+                && s.CompanionsOf("unticked", "folder").Count == 0;
+        });
+
         // Optional: counts on a real export of the game icon ids (icon-study.json), when it exists.
         string persistent = Environment.GetEnvironmentVariable("SPZ2_PERSISTENT");
         string study = persistent == null ? null : Path.Combine(persistent, "BlueprintManager", "icon-study.json");
@@ -102,6 +130,37 @@ internal static class Program
         {
             Console.WriteLine("SKIP  categories: real export not found");
         }
+
+        // The game refuses to start on a translation with an unclosed tag: placeholders must be self-closing (<count/>).
+        Check("translations: same keys in every language, placeholders self-closing", () =>
+        {
+            string file = Path.Combine(AppContext.BaseDirectory, "translations.json");
+            using var doc = JsonDocument.Parse(File.ReadAllText(file));
+            string reference = null;
+            bool ok = true;
+            foreach (var language in doc.RootElement.EnumerateObject())
+            {
+                string keys = string.Join(",", language.Value.EnumerateObject().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal));
+                reference ??= keys;
+                if (keys != reference)
+                {
+                    Console.WriteLine($"      {language.Name}: keys differ");
+                    ok = false;
+                }
+
+                foreach (var entry in language.Value.EnumerateObject())
+                {
+                    string text = entry.Value.GetString() ?? "";
+                    if (System.Text.RegularExpressions.Regex.IsMatch(text, "<(?![a-z][a-z0-9-]*/>)"))
+                    {
+                        Console.WriteLine($"      {language.Name} {entry.Name}: tag that is not <name/>");
+                        ok = false;
+                    }
+                }
+            }
+
+            return ok && doc.RootElement.EnumerateObject().Count() == 13;
+        });
 
         Console.WriteLine(_failures == 0 ? "All checks passed." : $"{_failures} check(s) FAILED.");
         return _failures == 0 ? 0 : 1;

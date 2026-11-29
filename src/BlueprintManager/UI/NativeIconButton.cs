@@ -80,6 +80,14 @@ namespace BlueprintManager.UI
             return button;
         }
 
+#pragma warning disable CS0618 // GameResources / Globals.Resources are marked obsolete by the game, but are the only source of its icons.
+        /// <summary>The game's icon sprites; prefers the injected resources, <c>Globals.Resources</c> only as a fallback.</summary>
+        public static GameIcons GameIcons(IDependencyResolver resolver)
+        {
+            return (resolver.TryResolve(out GameResources resources) ? resources : Globals.Resources).Icons;
+        }
+#pragma warning restore CS0618
+
         private static bool IsPlain(Transform button)
         {
             if (button.Find("BaseBg") == null || button.Find("HoverBg") == null || button.Find("Icon") == null)

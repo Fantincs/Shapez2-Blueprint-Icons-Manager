@@ -39,6 +39,8 @@
         <Reference Include="UnityEngine.UI" HintPath="$(SPZ2_PATH)\UnityEngine.UI.dll" Private="false" />
         <Reference Include="UnityEngine.UIModule" HintPath="$(SPZ2_PATH)\UnityEngine.UIModule.dll" Private="false" />
         <Reference Include="Unity.TextMeshPro" HintPath="$(SPZ2_PATH)\Unity.TextMeshPro.dll" Private="false" />
+        <Reference Include="Unity.Core" HintPath="$(SPZ2_PATH)\Unity.Core.dll" Private="false" />
+        <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(SPZ2_PATH)\UnityEngine.InputLegacyModule.dll" Private="false" />
         <!-- MonoMod ships as its own Workshop item, next to Shapez Shifter's folder. -->
         <Reference Include="MonoMod.RuntimeDetour" HintPath="$([System.IO.Path]::GetDirectoryName($(SPZ2_SHIFTER)))\..\3542712030\MonoMod.RuntimeDetour.dll" Private="false" />
     </ItemGroup>

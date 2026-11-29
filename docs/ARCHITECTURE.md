@@ -1,6 +1,6 @@
 # ARCHITECTURE.md
 
-Statut : P0, P1 et P2 implémentés (`Icons/`, `History/`, `Persistence/`, `UI/`). Adapter à la taille réelle du mod (petit). Pas d'interfaces « au cas où ».
+Statut : P0, P1, P2 et P3 (sélection multiple) implémentés (`Icons/`, `History/`, `Persistence/`, `UI/`). Adapter à la taille réelle du mod (petit). Pas d'interfaces « au cas où ».
 
 ## Arborescence
 
@@ -25,6 +25,10 @@ src/BlueprintManager/
 │   ├── IconCategoryTabs.cs          (P2) hook HUDDialog.Show → rangée d'onglets à la place du titre « Icônes »
 │   ├── IconTabsView.cs              (P2) sélection d'onglet : affiche/masque les tuiles natives
 │   └── NativeIconButton.cs          recherche et clonage du bouton icône natif (P0 + P2)
+├── Library/                  (P3) sélection multiple de la bibliothèque
+│   ├── LibrarySelection.cs   état du mode + éléments cochés — logique pure, testable
+│   ├── LibraryMultiSelect.cs hooks (Run, Ctrl+clic de ligne, rafraîchissement des colonnes), déplacement groupé
+│   └── RowCheckbox.cs        case + teinte ajoutées à une ligne de la bibliothèque
 ├── Persistence/JsonFile.cs   lecture tolérante / écriture atomique des JSON du mod
 └── (Compat/ seulement si un besoin spécifique à Folder Icons apparaît — aujourd'hui aucun)
 tests/BlueprintManager.Tests/      console net9.0 sans dépendance, lie les fichiers de logique pure (`dotnet run --project tests/BlueprintManager.Tests`)
@@ -45,6 +49,6 @@ tests/BlueprintManager.Tests/      console net9.0 sans dépendance, lie les fich
 - ⚠️ Si le mod Workshop (id 3847120618) est installé, `dotnet build` crée un **doublon** dans `<persistent>/mods` : se désabonner pendant le développement, ou retirer la copie locale avant de jouer.
 - Débogage : `Player.log` ; logs préfixés automatiquement par le jeu.
 - Logo Workshop seul : `publishing/update-preview.ps1 -SteamUser <login>` (envoie uniquement `preview.png`, ne touche ni titre, ni description, ni fichiers).
-- Publication Workshop : `publishing/publish.ps1 -SteamUser <login>` (build Release dans `publishing/build/`, hors du dossier mods du jeu, copie des seuls fichiers utiles dans `publishing/content/`, génère le .vdf depuis `workshop-item.json` + `workshop-description.txt`, lance steamcmd ; l'utilisateur tape lui-même mot de passe et Steam Guard). `-DryRun` pour préparer sans envoyer. **Mise à jour** (id connu) : seuls les fichiers et la note de version sont envoyés, la page Steam (titre, description, image, visibilité) n’est pas touchée ; `-UpdatePage` pour l’écraser aussi ; `-UpdateDescription` pour n’envoyer en plus que la description. Les images supplémentaires (GIF, captures) ne passent pas par steamcmd : à ajouter sur la page. Visibilité initiale 2 = privé. Les captures supplémentaires (`publishing/screenshot-*.jpg`) s'ajoutent à la main sur la page Workshop.
+- Publication Workshop : `publishing/publish.ps1 -SteamUser <login>` (build Release dans `publishing/build/`, hors du dossier mods du jeu, copie des seuls fichiers utiles dans `publishing/content/`, génère le .vdf depuis `workshop-item.json` + `workshop-description.txt`, lance steamcmd ; l'utilisateur tape lui-même mot de passe et Steam Guard). `-DryRun` pour préparer sans envoyer. **Mise à jour** (id connu) : seuls les fichiers et la note de version sont envoyés, la page Steam (titre, description, image, visibilité) n’est pas touchée ; `-UpdatePage` pour écraser aussi titre, description et image (la visibilité seulement avec `-SetVisibility`) ; `-UpdateDescription` pour n’envoyer en plus que la description. Les images supplémentaires (GIF, captures) ne passent pas par steamcmd : à ajouter sur la page. Visibilité initiale 2 = privé. Les captures supplémentaires (`publishing/screenshot-*.jpg`) s'ajoutent à la main sur la page Workshop.
 - Données du mod : `<persistent>/BlueprintManager/` (`clipboard.json`, `recent-icons.json`), via `Application.persistentDataPath` ; écriture atomique (fichier temporaire puis remplacement), JSON invalide → ignoré avec un warning.
 - SDK installé : .NET SDK 9.0.306 (suffisant pour netstandard2.1).
