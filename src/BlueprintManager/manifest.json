@@ -1,0 +1,21 @@
+{
+  "Version": "1.1.0",
+  "Title": "Blueprint Icons Manager",
+  "Description": "Copy and paste icon sets between blueprints and folders, a Recently used row and category tabs in the icon chooser.",
+  "Author": "Fantin",
+  "SavedModVersionCompabilityRangeWithSelf": "*",
+  "GameVersionSupportRange": ">=1.2.0",
+  "AffectsSaveGames": false,
+  "DisablesAchievements": false,
+  "Conflicts": [],
+  "Assemblies": [
+    "BlueprintManager.dll"
+  ],
+  "Dependencies": [
+    {
+      "ModId": "steam:3542611357",
+      "ModTitle": "Shapez Shifter",
+      "Version": "^1.2.0"
+    }
+  ]
+}

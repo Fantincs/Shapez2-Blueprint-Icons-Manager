@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dependency-free checks of the mod's pure logic (no game assemblies, no NuGet). Run with: dotnet run, project tests/BlueprintManager.Tests -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\BlueprintManager\History\RecentIconHistory.cs" Link="RecentIconHistory.cs" />
+    <Compile Include="..\..\src\BlueprintManager\Icons\IconCategories.cs" Link="IconCategories.cs" />
+  </ItemGroup>
+</Project>

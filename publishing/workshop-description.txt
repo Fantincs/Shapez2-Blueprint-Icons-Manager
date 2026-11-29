@@ -1,0 +1,79 @@
+[h1]Blueprint Icons Manager[/h1]
+
+Tired of rebuilding the same 4-icon combo for every blueprint? Me too. This mod adds a few quality-of-life tools right inside the game's own blueprint editor. No new menus, no new windows.
+
+[h2]📋 Copy & paste icon sets[/h2]
+Two little buttons now sit next to the icon in the [b]Edit[/b] dialog.
+[list]
+[*][b]Copy[/b] grabs all 4 slots in one click: same order, shapes and empty slots included.
+[*][b]Paste[/b] drops them on any other blueprint. Paste as often as you want.
+[*]Your copied set survives a game restart.
+[/list]
+
+[h2]🕘 Recently used[/h2]
+A new [b]Recently used[/b] row in the icon chooser, right between Shapes and Icons.
+[list]
+[*]Your last 19 icons and shapes, newest first, no duplicates.
+[*]Pasted icons count too, so your favourite combos are always one click away.
+[*]Remembered between sessions.
+[/list]
+
+[h2]🗂️ Category tabs[/h2]
+190 icons in one big alphabetical pile? Not anymore. The icon chooser now has tabs: [b]All, Symbols, Buildings, Transport, Signals, Platforms, Trains, Rockets, Exotic, Misc[/b].
+[list]
+[*]One click and you only see the icons of that category.
+[*][b]All[/b] still shows the full native grid.
+[*]The dialog keeps the same size when you switch tabs, and reopens on the last tab you used.
+[*]Icons added by a game update or another mod land in [b]Misc[/b], never hidden.
+[/list]
+
+[h2]🔧 Under the hood[/h2]
+[list]
+[*]Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3542611357]Shapez Shifter[/url].
+[*]Plays nicely with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3757148462]Folder Icons[/url] (optional): copy icons from a folder to a blueprint and back, and Recently used works for folders too.
+[*]Reuses the game's native buttons, tiles and tooltips, so it looks and feels vanilla.
+[*]Doesn't touch your save games. Blueprint icons are saved by the game in its usual format, so uninstalling the mod keeps everything as is.
+[*]Mod data (copied set + history) lives in its own small JSON files next to the game's settings.
+[*]Translated into all 13 game languages. Spotted a weird translation? Tell me in the comments!
+[/list]
+
+[hr][/hr]
+
+[h1]Blueprint Icons Manager (Français)[/h1]
+
+Marre de refaire la même combinaison de 4 icônes pour chaque plan ? Moi aussi. Ce mod ajoute quelques outils pratiques directement dans l'éditeur de plans du jeu. Pas de nouveau menu, pas de nouvelle fenêtre.
+
+[h2]📋 Copier-coller des icônes[/h2]
+Deux petits boutons à côté de l'icône dans la fenêtre [b]Éditer[/b].
+[list]
+[*][b]Copier[/b] récupère les 4 emplacements d'un clic : même ordre, formes et emplacements vides compris.
+[*][b]Coller[/b] les pose sur n'importe quel autre plan. Autant de fois que vous voulez.
+[*]L'ensemble copié est gardé même après avoir relancé le jeu.
+[/list]
+
+[h2]🕘 Dernières utilisées[/h2]
+Une nouvelle ligne [b]Dernières utilisées[/b] dans le sélecteur d'icônes, entre Formes et Icônes.
+[list]
+[*]Vos 19 dernières icônes et formes, de la plus récente à la plus ancienne, sans doublon.
+[*]Les icônes collées comptent aussi : vos combinaisons préférées restent à un clic.
+[*]Conservées d'une partie à l'autre.
+[/list]
+
+[h2]🗂️ Onglets de catégories[/h2]
+190 icônes dans une grande pile par ordre alphabétique ? C'est fini. Le sélecteur d'icônes a maintenant des onglets : [b]Toutes, Symboles, Bâtiments, Transport, Signaux, Plateformes, Trains, Fusées, Exotiques, Divers[/b].
+[list]
+[*]Un clic et vous ne voyez que les icônes de cette catégorie.
+[*][b]Toutes[/b] affiche toujours la grille complète du jeu.
+[*]La fenêtre garde la même taille quand vous changez d'onglet, et se rouvre sur le dernier onglet utilisé.
+[*]Les icônes ajoutées par une mise à jour du jeu ou un autre mod arrivent dans [b]Divers[/b], jamais cachées.
+[/list]
+
+[h2]🔧 Sous le capot[/h2]
+[list]
+[*]Nécessite [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3542611357]Shapez Shifter[/url].
+[*]Compatible avec [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3757148462]Folder Icons[/url] (facultatif) : copier les icônes d'un dossier vers un plan et inversement, et Dernières utilisées marche aussi pour les dossiers.
+[*]Réutilise les boutons, vignettes et infobulles du jeu : l'interface reste celle du jeu de base.
+[*]Ne touche pas à vos sauvegardes. Les icônes des plans sont enregistrées par le jeu dans son format habituel : désinstaller le mod ne change rien.
+[*]Les données du mod (ensemble copié + historique) sont dans deux petits fichiers JSON à côté des réglages du jeu.
+[*]Traduit dans les 13 langues du jeu. Une traduction bizarre ? Dites-le en commentaire !
+[/list]

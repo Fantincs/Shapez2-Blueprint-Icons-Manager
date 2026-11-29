@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Build conventions follow tobspr-games/shapez2-mod-samples. -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <LangVersion>9</LangVersion>
+        <Nullable>disable</Nullable>
+        <RootNamespace>BlueprintManager</RootNamespace>
+        <AssemblyName>BlueprintManager</AssemblyName>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <!-- `dotnet build` installs the mod locally: the game loads <persistent>/mods/<folder>. -->
+    <PropertyGroup>
+        <OutputPath>$(SPZ2_PERSISTENT)\mods\BlueprintManager</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+    </PropertyGroup>
+
+    <Target Name="CheckModdingEnvironment" BeforeTargets="ResolveAssemblyReferences">
+        <Error Condition="'$(SPZ2_PATH)' == ''" Text="SPZ2_PATH is not set. Launch the game once with --set-modding-env-vars." />
+        <Error Condition="'$(SPZ2_PERSISTENT)' == ''" Text="SPZ2_PERSISTENT is not set. Launch the game once with --set-modding-env-vars." />
+        <Error Condition="'$(SPZ2_SHIFTER)' == ''" Text="SPZ2_SHIFTER is not set. It must point to ShapezShifter.dll." />
+    </Target>
+
+    <!-- Game and Shifter assemblies: compile-time only, never copied (Private=false). -->
+    <ItemGroup>
+        <Reference Include="ShapezShifter" HintPath="$(SPZ2_SHIFTER)" Private="false" />
+        <Reference Include="Core" HintPath="$(SPZ2_PATH)\Core.dll" Private="false" />
+        <Reference Include="Game.Core.Modding" HintPath="$(SPZ2_PATH)\Game.Core.Modding.dll" Private="false" />
+        <Reference Include="Core.Localization" HintPath="$(SPZ2_PATH)\Core.Localization.dll" Private="false" />
+        <Reference Include="Newtonsoft.Json" HintPath="$(SPZ2_PATH)\Newtonsoft.Json.dll" Private="false" />
+        <Reference Include="SPZGameAssembly" HintPath="$(SPZ2_PATH)\SPZGameAssembly.dll" Private="false" />
+        <Reference Include="Game.Core.Content" HintPath="$(SPZ2_PATH)\Game.Core.Content.dll" Private="false" />
+        <Reference Include="Game.Hud" HintPath="$(SPZ2_PATH)\Game.Hud.dll" Private="false" />
+        <Reference Include="UnityEngine.CoreModule" HintPath="$(SPZ2_PATH)\UnityEngine.CoreModule.dll" Private="false" />
+        <Reference Include="Game.Core.Blueprint" HintPath="$(SPZ2_PATH)\Game.Core.Blueprint.dll" Private="false" />
+        <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(SPZ2_PATH)\UnityEngine.TextRenderingModule.dll" Private="false" />
+        <Reference Include="UnityEngine.UI" HintPath="$(SPZ2_PATH)\UnityEngine.UI.dll" Private="false" />
+        <Reference Include="UnityEngine.UIModule" HintPath="$(SPZ2_PATH)\UnityEngine.UIModule.dll" Private="false" />
+        <Reference Include="Unity.TextMeshPro" HintPath="$(SPZ2_PATH)\Unity.TextMeshPro.dll" Private="false" />
+        <!-- MonoMod ships as its own Workshop item, next to Shapez Shifter's folder. -->
+        <Reference Include="MonoMod.RuntimeDetour" HintPath="$([System.IO.Path]::GetDirectoryName($(SPZ2_SHIFTER)))\..\3542712030\MonoMod.RuntimeDetour.dll" Private="false" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="manifest.json" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="translations.json" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="Resources\*.png" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>
