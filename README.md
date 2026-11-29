@@ -14,6 +14,9 @@ Quality-of-life tools for blueprints, right inside the game's own blueprint edit
   Rockets, Exotic, Misc. Unknown icons (game updates, other mods) land in *Misc*, never hidden.
 - **Library multi-select** — every blueprint and folder gets a checkbox (or Ctrl+click the row); drag one ticked item
   onto a folder to move everything you ticked. A plain click keeps the game's behaviour.
+
+  ![Library multi-select: Ctrl+click, then drag and drop](assets/library-multi-select.jpg)
+
 - Translated into the 13 languages of the game. Works with [Folder Icons](https://steamcommunity.com/sharedfiles/filedetails/?id=3757148462) (optional).
 - Doesn't touch save games: blueprint icons are saved by the game in its usual format.
 
