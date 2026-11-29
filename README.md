@@ -48,6 +48,15 @@ The game's assemblies are **not** included: you need your own copy of shapez 2.
 | `assets/` | README images |
 | `docs/` | technical notes, in French: verified game API, architecture |
 
+## Fantin's QoL series
+Small mods that make everyday shapez 2 a bit smoother:
+- [Blueprint Manager](https://steamcommunity.com/sharedfiles/filedetails/?id=3847120618): copy and paste blueprint icons,
+  recent icons, category tabs, multi-select in the library.
+- [Better Rail Selection](https://steamcommunity.com/sharedfiles/filedetails/?id=3847833412): `O` (Select connected)
+  follows train rails.
+- [Better Waypoint](https://steamcommunity.com/sharedfiles/filedetails/?id=3847984509): reorder map markers by drag
+  and drop.
+
 ## License
 [MIT](LICENSE) © 2026 Fantin.
 
