@@ -2,7 +2,7 @@
 
 Quality-of-life tools for blueprint icons, right inside the game's own blueprint editor. No new menus, no new windows.
 
-![Category tabs in the icon chooser](publishing/category-tabs-wide.gif)
+![Category tabs in the icon chooser](assets/category-tabs.gif)
 
 **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3847120618
 
@@ -39,8 +39,8 @@ The game's assemblies are **not** included: you need your own copy of shapez 2.
 |---|---|
 | `src/BlueprintManager/` | the mod (netstandard2.1): hooks via Shapez Shifter, UI built from clones of native game widgets |
 | `tests/BlueprintManager.Tests/` | dependency-free console checks of the pure logic (history, icon categories) |
-| `publishing/` | Steam Workshop scripts (steamcmd) and page assets |
-| `tools/` | small helper scripts (e.g. the paste icon generator) |
+| `tools/` | the paste icon generator (`make_paste_icon.py`) |
+| `assets/` | README images |
 | `docs/` | technical notes, in French: verified game API, architecture |
 
 ## License
