@@ -44,6 +44,7 @@ namespace BlueprintManager.Library
         private Sprite _checkboxOff;
         private Sprite _checkboxOn;
         private MonoBehaviour _runner;
+        private HUDBlueprintLibrary _library;
         private bool _ready;
 
         public LibraryMultiSelect(ILogger logger)
@@ -103,23 +104,42 @@ namespace BlueprintManager.Library
 
         private void Attach(HUDBlueprintLibrary library)
         {
-            if (_ready)
+            // Each game session builds a new library HUD (and a new IBlueprintLibrary): attach to every one of them,
+            // not just the first, or group moves stop after going back to the menu and loading a game.
+            if (library == null || library == _library)
             {
                 return;
             }
 
             try
             {
-                var resolver = (IDependencyResolver)DependencyResolverField.GetValue(library);
-                _blueprintLibrary = resolver.Resolve<IBlueprintLibrary>();
-                _dialogStack = resolver.Resolve<IHUDDialogStack>();
-                _checkboxOff = LoadSprite("CheckboxOff.png");
-                _checkboxOn = LoadSprite("CheckboxOn.png");
                 if (_checkboxOff == null || _checkboxOn == null)
                 {
-                    _logger.Warning?.Log("Blueprint library multi-select unavailable (checkbox images missing).");
-                    return;
+                    _checkboxOff = LoadSprite("CheckboxOff.png");
+                    _checkboxOn = LoadSprite("CheckboxOn.png");
+                    if (_checkboxOff == null || _checkboxOn == null)
+                    {
+                        _logger.Warning?.Log("Blueprint library multi-select unavailable (checkbox images missing).");
+                        return;
+                    }
                 }
+
+                if (_runner == null)
+                {
+                    // Moves keep running if the library closes meanwhile: their coroutine lives on its own object.
+                    var runner = new GameObject("BlueprintManager.LibraryMoveRunner");
+                    Object.DontDestroyOnLoad(runner);
+                    _runner = runner.AddComponent<MoveRunner>();
+                }
+
+                var resolver = (IDependencyResolver)DependencyResolverField.GetValue(library);
+                IBlueprintLibrary blueprintLibrary = resolver.Resolve<IBlueprintLibrary>();
+                IHUDDialogStack dialogStack = resolver.Resolve<IHUDDialogStack>();
+
+                Detach();
+                _library = library;
+                _blueprintLibrary = blueprintLibrary;
+                _dialogStack = dialogStack;
 
                 var navigators = library.GetComponentsInChildren<HUDBlueprintLibraryFolderNavigator>(true);
                 foreach (HUDBlueprintLibraryFolderNavigator navigator in navigators)
@@ -128,11 +148,7 @@ namespace BlueprintManager.Library
                 }
 
                 _blueprintLibrary.OnFullyRefreshed.Register(_selection.Clear); // entries are rebuilt: old ticks are stale
-                library.gameObject.AddComponent<LibraryCloseWatcher>().Init(_selection.Clear);
-                // Moves keep running if the library closes meanwhile: their coroutine lives on its own object.
-                var runner = new GameObject("BlueprintManager.LibraryMoveRunner");
-                Object.DontDestroyOnLoad(runner);
-                _runner = runner.AddComponent<MoveRunner>();
+                library.gameObject.AddComponent<LibraryCloseWatcher>().Init(_selection.Clear, () => OnLibraryDestroyed(library));
                 _ready = true;
                 foreach (HUDBlueprintLibraryFolderNavigator navigator in navigators)
                 {
@@ -145,6 +161,36 @@ namespace BlueprintManager.Library
             {
                 _logger.Warning?.Log($"Could not set up blueprint library multi-select: {e}");
             }
+        }
+
+        /// <summary>The game session ended: forget its library so the next session's one gets attached.</summary>
+        private void OnLibraryDestroyed(HUDBlueprintLibrary library)
+        {
+            if (library == _library)
+            {
+                Detach();
+            }
+        }
+
+        private void Detach()
+        {
+            if (_blueprintLibrary != null)
+            {
+                try
+                {
+                    _blueprintLibrary.OnFullyRefreshed.Unregister(_selection.Clear);
+                }
+                catch (Exception e)
+                {
+                    _logger.Debug?.Log($"Library refresh event already released: {e.Message}");
+                }
+            }
+
+            _selection.Clear();
+            _checkboxes.Clear();
+            _library = null;
+            _blueprintLibrary = null;
+            _dialogStack = null;
         }
 
         private void AttachCheckboxes(HUDBlueprintLibraryFolderNavigator navigator)
@@ -186,7 +232,7 @@ namespace BlueprintManager.Library
         /// <summary>The game just moved <paramref name="dragged"/> into <paramref name="folder"/>: move the other ticked entries too.</summary>
         private void OnMoveRequested(IBlueprintLibraryEntry dragged, BlueprintLibraryFolder folder)
         {
-            if (!_ready || folder == null)
+            if (!_ready || folder == null || _blueprintLibrary == null)
             {
                 return;
             }
@@ -199,10 +245,11 @@ namespace BlueprintManager.Library
 
             // Each move re-exports and rewrites the blueprint file (game's TryMoveEntry): one per frame keeps the UI responsive.
             _selection.Clear(); // moved blueprints become new library entries: the old ticks no longer match anything
-            _runner.StartCoroutine(MoveOnePerFrame(companions, folder));
+            _runner.StartCoroutine(MoveOnePerFrame(_blueprintLibrary, _dialogStack, companions, folder));
         }
 
-        private IEnumerator MoveOnePerFrame(List<IBlueprintLibraryEntry> entries, BlueprintLibraryFolder folder)
+        private IEnumerator MoveOnePerFrame(IBlueprintLibrary library, IHUDDialogStack dialogStack,
+            List<IBlueprintLibraryEntry> entries, BlueprintLibraryFolder folder)
         {
             int failed = 0;
             foreach (IBlueprintLibraryEntry entry in entries)
@@ -210,7 +257,7 @@ namespace BlueprintManager.Library
                 yield return null;
                 try
                 {
-                    if (!_blueprintLibrary.TryMoveEntry(entry, folder))
+                    if (!library.TryMoveEntry(entry, folder))
                     {
                         failed++;
                     }
@@ -225,14 +272,14 @@ namespace BlueprintManager.Library
             _logger.Info?.Log($"Multi-select: moved {entries.Count - failed + 1} entr(ies) to '{folder.Title}' ({failed} failed).");
             if (failed > 0)
             {
-                ShowMoveFailed();
+                ShowMoveFailed(dialogStack);
             }
         }
 
 #pragma warning disable CS0618 // Globals.Resources is marked obsolete by the game, but holds its simple info dialog prefab.
-        private void ShowMoveFailed()
+        private static void ShowMoveFailed(IHUDDialogStack dialogStack)
         {
-            _dialogStack.Show(Globals.Resources.UIDialogSimpleInfoPrefab).Init(
+            dialogStack.Show(Globals.Resources.UIDialogSimpleInfoPrefab).Init(
                 "blueprint-library.dialog-parent-change-failed.title".T(),
                 "blueprint-library.dialog-parent-change-failed.description".T());
         }
@@ -258,14 +305,24 @@ namespace BlueprintManager.Library
         {
         }
 
-        /// <summary>Forgets the ticks when the library closes (the game deactivates its object after the hide animation).</summary>
+        /// <summary>
+        /// Forgets the ticks when the library closes (the game deactivates its object after the hide animation), and
+        /// reports when the library is destroyed at the end of the game session.
+        /// </summary>
         private sealed class LibraryCloseWatcher : MonoBehaviour
         {
             private Action _onClosed;
+            private Action _onDestroyed;
 
-            public void Init(Action onClosed) => _onClosed = onClosed;
+            public void Init(Action onClosed, Action onDestroyed)
+            {
+                _onClosed = onClosed;
+                _onDestroyed = onDestroyed;
+            }
 
             private void OnDisable() => _onClosed?.Invoke();
+
+            private void OnDestroy() => _onDestroyed?.Invoke();
         }
     }
 }
